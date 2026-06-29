@@ -1,0 +1,19 @@
+# данные (датасет публикуется на HF отдельно)
+/data
+
+# секреты
+.env
+
+# окружение
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# модель и чекпоинты (большие, GitHub отклонит >100 МБ)
+pt_save_pretrained/
+rubert_trainer/
+traint_trainer_log/
+
+# MLflow
+mlflow.db
+mlruns/
