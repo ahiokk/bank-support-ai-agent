@@ -17,3 +17,13 @@ traint_trainer_log/
 # MLflow
 mlflow.db
 mlruns/
+
+# База знаний ВТБ — публичный контент банка, не коммитим (копирайт)
+db/vtb_kb_clean.json
+db/vtb_support_kb*.json
+db/knowledge_base.txt
+
+# Chainlit
+.chainlit/
+.files/
+chainlit.md

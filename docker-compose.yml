@@ -1,0 +1,15 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16          # готовый образ Postgres + pgvector
+    container_name: bank_db
+    environment:                            # без этих переменных Postgres не стартует
+      POSTGRES_USER: bank_user
+      POSTGRES_DB: bank
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}   # подтянется из .env
+    ports:
+      - '5433:5432'                         # порт Postgres (хост:контейнер)
+    volumes:
+      - bank_data:/var/lib/postgresql/data  # данные переживут перезапуск
+
+volumes:              # именованный том объявляется тут, на верхнем уровне
+  bank_data:
