@@ -1,29 +1,51 @@
-# данные (датасет публикуется на HF отдельно)
-/data
-
-# секреты
-.env
-
-# окружение
+# Python
 .venv/
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
 
-# модель и чекпоинты (большие, GitHub отклонит >100 МБ)
-pt_save_pretrained/
-rubert_trainer/
-traint_trainer_log/
+# Secrets
+.env
+.env.*
+!.env.example
 
-# MLflow
-mlflow.db
-mlruns/
+# Final datasets stay in Git; translation checkpoints stay local
+/data/*
+!/data/sample_ru.parquet
+!/data/banking77_test_ru.parquet
 
-# База знаний ВТБ — публичный контент банка, не коммитим (копирайт)
-db/vtb_kb_clean.json
-db/vtb_support_kb*.json
-db/knowledge_base.txt
+# Models and experiment artifacts
+/models/
+/pt_save_pretrained/
+/rubert_trainer/
+/tmp_trainer/
+/traint_trainer_log/
+/mlflow/
+/mlruns/
+/mlflow.db
+/output/
+/confusion_matrix_test.png
 
-# Chainlit
-.chainlit/
-.files/
-chainlit.md
+# Local report materials
+/reports/screenshots/
+/reports/*.docx
+/reports/otchet.md
+/reports/dnevnik.md
+/reports/demo_scenarios.md
+/reports/*.svg
+
+# Knowledge-base content is not redistributed
+/db/vtb_kb_clean.json
+/db/vtb_support_kb*.json
+/db/knowledge_base.txt
+
+# Chainlit runtime files
+/.chainlit/
+/.files/
+/chainlit.md
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

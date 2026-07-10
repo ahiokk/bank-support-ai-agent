@@ -1,0 +1,121 @@
+{
+  "source": {
+    "model": "pt_save_pretrained",
+    "test_data": "data\\banking77_test_ru.parquet",
+    "rows": 3076,
+    "device": "cuda",
+    "max_length": 64,
+    "batch_size": 32
+  },
+  "metrics": {
+    "accuracy": 0.9167750325097529,
+    "precision_macro": 0.9204769232986652,
+    "recall_macro": 0.9167249417249418,
+    "f1_macro": 0.9166492247889183,
+    "f1_weighted": 0.9167034903744666,
+    "test_loss": 0.37974786899877305
+  },
+  "timing_seconds": 9.886180000030436,
+  "top_confusions": [
+    {
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "transfer_timing",
+      "count": 5
+    },
+    {
+      "true": "card_arrival",
+      "predicted": "card_delivery_estimate",
+      "count": 5
+    },
+    {
+      "true": "balance_not_updated_after_bank_transfer",
+      "predicted": "transfer_not_received_by_recipient",
+      "count": 4
+    },
+    {
+      "true": "declined_transfer",
+      "predicted": "declined_card_payment",
+      "count": 4
+    },
+    {
+      "true": "direct_debit_payment_not_recognised",
+      "predicted": "card_payment_not_recognised",
+      "count": 4
+    },
+    {
+      "true": "reverted_card_payment?",
+      "predicted": "declined_card_payment",
+      "count": 4
+    },
+    {
+      "true": "top_up_reverted",
+      "predicted": "top_up_failed",
+      "count": 4
+    },
+    {
+      "true": "card_arrival",
+      "predicted": "lost_or_stolen_card",
+      "count": 3
+    },
+    {
+      "true": "card_payment_not_recognised",
+      "predicted": "compromised_card",
+      "count": 3
+    },
+    {
+      "true": "card_swallowed",
+      "predicted": "declined_cash_withdrawal",
+      "count": 3
+    },
+    {
+      "true": "card_swallowed",
+      "predicted": "lost_or_stolen_card",
+      "count": 3
+    },
+    {
+      "true": "declined_transfer",
+      "predicted": "failed_transfer",
+      "count": 3
+    },
+    {
+      "true": "direct_debit_payment_not_recognised",
+      "predicted": "cash_withdrawal_not_recognised",
+      "count": 3
+    },
+    {
+      "true": "get_disposable_virtual_card",
+      "predicted": "getting_virtual_card",
+      "count": 3
+    },
+    {
+      "true": "pending_transfer",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 3
+    },
+    {
+      "true": "top_up_by_card_charge",
+      "predicted": "topping_up_by_card",
+      "count": 3
+    },
+    {
+      "true": "top_up_reverted",
+      "predicted": "reverted_card_payment?",
+      "count": 3
+    },
+    {
+      "true": "topping_up_by_card",
+      "predicted": "pending_top_up",
+      "count": 3
+    },
+    {
+      "true": "transfer_not_received_by_recipient",
+      "predicted": "balance_not_updated_after_bank_transfer",
+      "count": 3
+    },
+    {
+      "true": "wrong_amount_of_cash_received",
+      "predicted": "declined_cash_withdrawal",
+      "count": 3
+    }
+  ]
+}

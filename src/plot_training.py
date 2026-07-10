@@ -1,33 +1,88 @@
-"""Графики обучения RuBERT из MLflow -> reports/training_curves.png (для отчёта)."""
-import os
+from __future__ import annotations
 
-import mlflow
+import json
+from pathlib import Path
+
 import matplotlib.pyplot as plt
-
-mlflow.set_tracking_uri("sqlite:///" + os.path.abspath("mlflow.db").replace("\\", "/"))
-c = mlflow.tracking.MlflowClient()
-exp = c.get_experiment_by_name("banking-classification-RuBERT")
-runs = c.search_runs([exp.experiment_id],
-                     filter_string="attributes.status = 'FINISHED'",
-                     order_by=["start_time DESC"], max_results=1)
-run = runs[0]
+import mlflow
 
 
-def hist(key):
-    h = sorted(c.get_metric_history(run.info.run_id, key), key=lambda x: x.step)
-    return [p.step for p in h], [p.value for p in h]
+ROOT = Path(__file__).resolve().parents[1]
+OUT_DIR = ROOT / "reports" / "generated"
+FIGURE_PATH = OUT_DIR / "training_curves.png"
+RESULTS_PATH = OUT_DIR / "training_results.json"
+EXPERIMENT_NAME = "banking-classification-RuBERT"
 
 
-os.makedirs("reports", exist_ok=True)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.5))
+def metric_history(client, run_id: str, key: str) -> tuple[list[int], list[float]]:
+    history = sorted(client.get_metric_history(run_id, key), key=lambda item: item.step)
+    return [item.step for item in history], [item.value for item in history]
 
-s, tr = hist("loss"); ax1.plot(s, tr, label="train loss")
-s, ev = hist("eval_loss"); ax1.plot(s, ev, label="eval loss")
-ax1.set_xlabel("шаг"); ax1.set_ylabel("loss"); ax1.set_title("Кривые потерь"); ax1.legend(); ax1.grid(alpha=0.3)
 
-s, f1 = hist("eval_f1_score"); ax2.plot(s, f1, color="green", label="eval macro-F1")
-ax2.set_xlabel("шаг"); ax2.set_ylabel("macro-F1"); ax2.set_title("Качество на валидации"); ax2.legend(); ax2.grid(alpha=0.3)
+def main() -> None:
+    tracking_path = str((ROOT / "mlflow.db").resolve()).replace("\\", "/")
+    mlflow.set_tracking_uri(f"sqlite:///{tracking_path}")
+    client = mlflow.tracking.MlflowClient()
+    experiment = client.get_experiment_by_name(EXPERIMENT_NAME)
+    if experiment is None:
+        raise RuntimeError(f"MLflow experiment not found: {EXPERIMENT_NAME}")
 
-plt.tight_layout()
-plt.savefig("reports/training_curves.png", dpi=150)
-print("saved reports/training_curves.png")
+    runs = client.search_runs(
+        [experiment.experiment_id],
+        filter_string="attributes.status = 'FINISHED'",
+        order_by=["start_time DESC"],
+        max_results=1,
+    )
+    if not runs:
+        raise RuntimeError("Completed MLflow runs were not found")
+
+    run = runs[0]
+    train_steps, train_loss = metric_history(client, run.info.run_id, "loss")
+    eval_steps, eval_loss = metric_history(client, run.info.run_id, "eval_loss")
+    f1_steps, f1_values = metric_history(client, run.info.run_id, "eval_f1_score")
+    if not f1_values:
+        raise RuntimeError("Metric eval_f1_score is missing from the MLflow run")
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    fig, (loss_ax, f1_ax) = plt.subplots(1, 2, figsize=(12, 4.5))
+
+    loss_ax.plot(train_steps, train_loss, label="train loss")
+    loss_ax.plot(eval_steps, eval_loss, label="eval loss")
+    loss_ax.set(xlabel="шаг", ylabel="loss", title="Кривые потерь")
+    loss_ax.legend()
+    loss_ax.grid(alpha=0.3)
+
+    f1_ax.plot(f1_steps, f1_values, color="green", label="eval macro-F1")
+    f1_ax.set(xlabel="шаг", ylabel="macro-F1", title="Качество на валидации")
+    f1_ax.legend()
+    f1_ax.grid(alpha=0.3)
+
+    fig.tight_layout()
+    fig.savefig(FIGURE_PATH, dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+    best_index = max(range(len(f1_values)), key=f1_values.__getitem__)
+    results = {
+        "source": "mlflow.db",
+        "experiment": experiment.name,
+        "run_id": run.info.run_id,
+        "run_status": run.info.status,
+        "history_points": {
+            "loss": len(train_loss),
+            "eval_loss": len(eval_loss),
+            "eval_f1_score": len(f1_values),
+        },
+        "best_validation": {
+            "step": f1_steps[best_index],
+            "macro_f1": f1_values[best_index],
+        },
+    }
+    RESULTS_PATH.write_text(
+        json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(FIGURE_PATH.relative_to(ROOT))
+    print(RESULTS_PATH.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

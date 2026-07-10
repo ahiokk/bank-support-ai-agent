@@ -1,0 +1,153 @@
+{
+  "method": {
+    "features": "TF-IDF: слова, униграммы и биграммы",
+    "min_df": 2,
+    "sublinear_tf": true,
+    "classifier": "LogisticRegression",
+    "best_c": 10,
+    "selection": "5-fold StratifiedKFold by macro-F1",
+    "random_state": 42
+  },
+  "data": {
+    "train_rows": 9993,
+    "test_rows": 3076,
+    "classes": 77,
+    "train_repeated_translations": 726,
+    "test_repeated_translations": 130,
+    "test_translations_seen_in_train": 470,
+    "unseen_test_rows": 2606
+  },
+  "model": {
+    "features": 8443,
+    "fit_and_selection_seconds": 51.8814080999
+  },
+  "metrics": {
+    "accuracy": 0.8598829648894668,
+    "precision_macro": 0.8668989668954278,
+    "recall_macro": 0.8598568098568099,
+    "f1_macro": 0.8601068866125282,
+    "precision_weighted": 0.8669605968985358,
+    "recall_weighted": 0.8598829648894668,
+    "f1_weighted": 0.8601469316245727
+  },
+  "unseen_translation_metrics": {
+    "accuracy": 0.8392171910974674,
+    "precision_macro": 0.8470428765070945,
+    "recall_macro": 0.8381820613460839,
+    "f1_macro": 0.8381136265705417,
+    "precision_weighted": 0.8489890955873967,
+    "recall_weighted": 0.8392171910974674,
+    "f1_weighted": 0.8396735275471289
+  },
+  "cv_results": [
+    {
+      "C": 10,
+      "macro-F1, среднее": 0.839997847,
+      "macro-F1, std": 0.0042045623,
+      "место": 1
+    },
+    {
+      "C": 5,
+      "macro-F1, среднее": 0.8389228226,
+      "macro-F1, std": 0.0044559414,
+      "место": 2
+    },
+    {
+      "C": 3,
+      "macro-F1, среднее": 0.8332620757,
+      "macro-F1, std": 0.002313601,
+      "место": 3
+    },
+    {
+      "C": 1,
+      "macro-F1, среднее": 0.8027981752,
+      "macro-F1, std": 0.0022405106,
+      "место": 4
+    }
+  ],
+  "top_confusions": [
+    {
+      "истинный класс": "card_acceptance",
+      "предсказанный класс": "card_not_working",
+      "ошибок": 6
+    },
+    {
+      "истинный класс": "verify_my_identity",
+      "предсказанный класс": "why_verify_identity",
+      "ошибок": 6
+    },
+    {
+      "истинный класс": "unable_to_verify_identity",
+      "предсказанный класс": "verify_my_identity",
+      "ошибок": 5
+    },
+    {
+      "истинный класс": "balance_not_updated_after_bank_transfer",
+      "предсказанный класс": "transfer_not_received_by_recipient",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "balance_not_updated_after_cheque_or_cash_deposit",
+      "предсказанный класс": "top_up_by_cash_or_cheque",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "card_arrival",
+      "предсказанный класс": "card_delivery_estimate",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "change_pin",
+      "предсказанный класс": "get_physical_card",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "compromised_card",
+      "предсказанный класс": "lost_or_stolen_card",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "exchange_charge",
+      "предсказанный класс": "exchange_via_app",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "exchange_via_app",
+      "предсказанный класс": "fiat_currency_support",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "get_disposable_virtual_card",
+      "предсказанный класс": "getting_virtual_card",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "pin_blocked",
+      "предсказанный класс": "get_physical_card",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "top_up_reverted",
+      "предсказанный класс": "reverted_card_payment?",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "virtual_card_not_working",
+      "предсказанный класс": "get_disposable_virtual_card",
+      "ошибок": 4
+    },
+    {
+      "истинный класс": "wrong_exchange_rate_for_cash_withdrawal",
+      "предсказанный класс": "card_payment_wrong_exchange_rate",
+      "ошибок": 4
+    }
+  ],
+  "rubert_reference": {
+    "accuracy": 0.9167750325097529,
+    "precision_macro": 0.9204769232986652,
+    "recall_macro": 0.9167249417249418,
+    "f1_macro": 0.9166492247889183,
+    "f1_weighted": 0.9167034903744666,
+    "test_loss": 0.37974786899877305
+  }
+}

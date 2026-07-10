@@ -1,0 +1,15 @@
+{
+  "source": "mlflow.db",
+  "experiment": "banking-classification-RuBERT",
+  "run_id": "02e66054bddc41449c7b7ecfe1edbdfa",
+  "run_status": "FINISHED",
+  "history_points": {
+    "loss": 150,
+    "eval_loss": 75,
+    "eval_f1_score": 75
+  },
+  "best_validation": {
+    "step": 7100,
+    "macro_f1": 0.9069631179113307
+  }
+}
